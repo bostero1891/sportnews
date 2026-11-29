@@ -1,0 +1,164 @@
+---
+layout: capia
+title: Buscador Inteligente
+---
+
+<div class="ai-search-container">
+
+  <!-- Header -->
+  <div class="ai-header">
+    <h1>🔍 Buscador Inteligente</h1>
+    <p class="subtitle">SearXNG + Ollama Local</p>
+  </div>
+
+  <!-- Input -->
+  <div class="ai-search-box">
+    <input type="text" id="query" placeholder="📝 Prompt / consulta..." autocomplete="off">
+    <button onclick="buscar()">Buscar</button>
+  </div>
+
+  <!-- Loading -->
+  <div id="loading" class="ai-loading" style="display:none;">
+    🔎 Buscando en SearXNG...
+  </div>
+
+  <!-- Resultados -->
+  <div id="results-section" style="display:none;">
+    <h2>📋 Resultados encontrados</h2>
+    <div id="results-list" class="results-list"></div>
+  </div>
+
+  <!-- Resumen -->
+  <div id="summary-section" style="display:none;">
+    <h2>🧠 Resumen generado por Ollama</h2>
+    <div id="summary" class="summary-box"></div>
+  </div>
+
+</div>
+
+<style>
+.ai-search-container {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.ai-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.ai-header h1 {
+  margin-bottom: 0.3rem;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.ai-search-box {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.ai-search-box input {
+  flex: 1;
+  padding: 0.85rem 1.1rem;
+  border: 1px solid var(--main-border-color);
+  border-radius: 10px;
+  font-size: 1rem;
+  background: var(--card-bg);
+  color: var(--text-color);
+}
+
+.ai-search-box button {
+  padding: 0.85rem 1.6rem;
+  background: var(--main-color);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.ai-search-box button:hover {
+  opacity: 0.9;
+}
+
+.ai-loading {
+  text-align: center;
+  padding: 1.5rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.results-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  margin-bottom: 2.5rem;
+}
+
+.result-item {
+  padding: 1rem 1.2rem;
+  background: var(--card-bg);
+  border: 1px solid var(--main-border-color);
+  border-radius: 10px;
+  transition: transform 0.15s;
+}
+
+.result-item:hover {
+  transform: translateY(-2px);
+}
+
+.result-item .title {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.result-item .url {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  word-break: break-all;
+}
+
+.summary-box {
+  background: var(--card-bg);
+  border: 1px solid var(--main-border-color);
+  border-radius: 12px;
+  padding: 1.5rem 1.8rem;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+</style>
+
+<script>
+// Aquí después conectaremos con tu backend (API)
+function buscar() {
+  const query = document.getElementById('query').value.trim();
+  if (!query) return;
+
+  document.getElementById('loading').style.display = 'block';
+  document.getElementById('results-section').style.display = 'none';
+  document.getElementById('summary-section').style.display = 'none';
+
+  // Simulación (después reemplazamos por fetch real)
+  setTimeout(() => {
+    document.getElementById('loading').style.display = 'none';
+    document.getElementById('results-section').style.display = 'block';
+    document.getElementById('summary-section').style.display = 'block';
+
+    // Ejemplo de cómo se verían los resultados
+    document.getElementById('results-list').innerHTML = `
+      <div class="result-item">
+        <div class="title">1. Ejemplo de resultado</div>
+        <div class="url">https://ejemplo.com</div>
+      </div>
+    `;
+    document.getElementById('summary').textContent = "Aquí aparecerá el resumen de Ollama...";
+  }, 1200);
+}
+</script>

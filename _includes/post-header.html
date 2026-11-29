@@ -1,0 +1,44 @@
+{% comment %}
+  Custom news-style post header for Chirpy.
+  Renders: kicker (sections) → title → lede → byline, date, updated, read time.
+{% endcomment %}
+
+{%- assign author = site.data.authors[page.author] -%}
+{%- assign author_name = author.name | default: site.social.name -%}
+
+{%- comment -%} Reading time, computed at build time (no JS dependency) {%- endcomment -%}
+{%- assign words = content | strip_html | strip_newlines | split: ' ' | size -%}
+{%- assign read_time = words | divided_by: 200.0 | round -%}
+{%- if read_time < 1 -%}{%- assign read_time = 1 -%}{%- endif -%}
+
+<header class="post-header news-header">
+  <div class="post-kicker">
+    {%- for cat in page.categories -%}
+      <a href="{{ site.baseurl }}/categories/{{ cat | slugify }}/">{{ cat }}</a>
+      {%- unless forloop.last -%}<span class="kicker-sep">•</span>{%- endunless -%}
+    {%- endfor -%}
+    {%- if page.pin -%}
+      <span class="lead-badge">Lead story</span>
+    {%- endif -%}
+  </div>
+
+  <h1 class="post-title" data-toc-skip>{{ page.title }}</h1>
+
+  {%- if page.description -%}
+    <p class="post-desc">{{ page.description | strip_html }}</p>
+  {%- endif -%}
+
+  <div class="post-meta news-meta">
+    <span class="byline">By <strong>{{ author_name }}</strong></span>
+    <span class="meta-sep">•</span>
+    <time class="post-date" datetime="{{ page.date | date_to_xmlschema }}">
+      {{ page.date | date: '%B %-d, %Y' }}
+    </time>
+    {%- if page.last_modified_at -%}
+      <span class="meta-sep">•</span>
+      <span class="post-updated">Updated {{ page.last_modified_at | date: '%B %-d, %Y' }}</span>
+    {%- endif -%}
+    <span class="meta-sep">•</span>
+    <span class="read-time">{{ read_time }} min read</span>
+  </div>
+</header>
