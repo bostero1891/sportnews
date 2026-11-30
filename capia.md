@@ -1,3 +1,3 @@
 ---
-layout: capia
+layout: post
 ---
