@@ -14,9 +14,9 @@ timezone: Europe/Stockholm
 # jekyll-seo-tag settings › https://github.com/jekyll/jekyll-seo-tag/blob/master/docs/usage.md
 # ↓ --------------------------
 
-title: CAP_IA-v1.0 # the main title
+title: CAP IA # the main title
 
-tagline: x86_64
+tagline: x86_64-all.linux-v1.0
 
 description: >- # used by seo meta and the atom feed
   FIFA, CONMEBOL Libertadores, Liga AUF Uruguaya, Futbol Internacional.
@@ -32,16 +32,20 @@ github:
 twitter:
   username: capopress_el # change to your Twitter username
 
+youtube:
+  username: cappress
+
 social:
   # Change to your full name.
   # It will be displayed as the default author of the posts and the copyright owner in the Footer
-  name: CAP_IA-v1.0
+  name: CAP IA
   email: info@bostero.dev # change to your email address
   fediverse_handle: # fill in your fediverse handle. E.g. "@username@domain.com"
   links:
     # The first element serves as the copyright owner's link
     - https://twitter.com/capopress_el # change to your Twitter homepage
-    - https://github.com/bostero1891 # change to your GitHub homepage
+    - https://github.com/bostero1891
+    - https://youtube.com/@cappress # change to your YouTube homepage
     # Uncomment below to add more social links
     # - https://www.facebook.com/username
     # - https://www.linkedin.com/in/username
