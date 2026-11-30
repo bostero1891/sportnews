@@ -1,7 +1,7 @@
+run-command
 __pycache__/
 *.pyc
 token
-~/.ssh/id_ed25519.pub
 # Bundler cache
 .bundle
 vendor

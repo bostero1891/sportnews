@@ -1,6 +1,7 @@
 --
 layout: page
-title: CAP AI - v1.0
+title: CAP_AI-v1.0
+author: cappress_el
 permalink: /buscador/
 ---
 
