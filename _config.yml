@@ -14,12 +14,12 @@ timezone: Europe/Stockholm
 # jekyll-seo-tag settings › https://github.com/jekyll/jekyll-seo-tag/blob/master/docs/usage.md
 # ↓ --------------------------
 
-title: CAP IA # the main title
+title: CAP IA - v1.0 # the main title
 
 tagline: 1.0
 
 description: >- # used by seo meta and the atom feed
-  Sitio de Informacion Deportiva, Futbol Uruguayo, basquetbol Uruguayo, CONMEBOL Libertadores, Liga AUF Uruguaya, Futbol Internacional.
+  FIFA, CONMEBOL Libertadores, Liga AUF Uruguaya, Futbol Internacional.
 
 # Fill in the protocol & hostname for your site.
 # E.g. 'https://username.github.io', note that it does not end with a '/'.
