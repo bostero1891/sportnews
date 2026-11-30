@@ -17,6 +17,31 @@ document.addEventListener("DOMContentLoaded", function () {
     return;
   }
 
+  // ========== Markdown renderer ==========
+  function renderMarkdown(text) {
+    if (!text) return "<em>Sin descripción disponible.</em>";
+
+    let clean = text.trim();
+    if (clean.length > 600) {
+      clean = clean.substring(0, 600).trim() + "…";
+    }
+
+    // If marked.js is loaded → real Markdown
+    if (typeof marked !== "undefined") {
+      return marked.parse(clean, {
+        breaks: true,
+        gfm: true
+      });
+    }
+
+    // Fallback (simple formatting)
+    return clean
+      .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+      .replace(/\*(.*?)\*/g, "<em>$1</em>")
+      .replace(/`(.*?)`/g, "<code>$1</code>")
+      .replace(/\n/g, "<br>");
+  }
+
   async function realizarBusqueda() {
     const query = queryInput.value.trim();
     if (!query) {
@@ -28,15 +53,13 @@ document.addEventListener("DOMContentLoaded", function () {
     btnText.style.display = "none";
     spinner.style.display = "inline-block";
     loading.style.display = "block";
-    resultsSection.style.display = "none";
-    summarySection.style.display = "none";
+    //resultsSection.style.display = "block";
+    summarySection.style.display = "block";
 
     try {
       const res = await fetch(API_URL, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           query: query,
           num_results: 20
@@ -57,27 +80,35 @@ document.addEventListener("DOMContentLoaded", function () {
         const card = document.createElement("div");
         card.className = "result-card";
 
+        // Number
         const number = document.createElement("div");
         number.className = "result-number";
-        number.textContent = (i + 1);
+        number.textContent = i + 1;
 
+        // Title
         const title = document.createElement("div");
         title.className = "result-title";
-
         const link = document.createElement("a");
         link.href = r.url;
         link.target = "_blank";
-        link.rel = "noopener";
-        link.textContent = r.title;
+        link.rel = "noopener noreferrer";
+        link.textContent = r.title || "Sin título";
         title.appendChild(link);
 
+        // URL
         const urlDiv = document.createElement("div");
         urlDiv.className = "result-url";
-        urlDiv.textContent = r.url;
+        try {
+          const urlObj = new URL(r.url);
+          urlDiv.textContent = urlObj.hostname + urlObj.pathname;
+        } catch {
+          urlDiv.textContent = r.url;
+        }
 
+        // Content (Markdown rendered)
         const content = document.createElement("div");
         content.className = "result-content";
-        content.textContent = r.content || "Sin descripción";
+        content.innerHTML = renderMarkdown(r.content);
 
         card.appendChild(number);
         card.appendChild(title);
@@ -87,7 +118,7 @@ document.addEventListener("DOMContentLoaded", function () {
         resultsList.appendChild(card);
       });
 
-      summaryBox.textContent = data.summary;
+      summaryBox.innerHTML = renderMarkdown(data.summary || "No se generó resumen.");
 
       resultsSection.style.display = "block";
       summarySection.style.display = "block";

@@ -7,10 +7,10 @@ from typing import List, Optional
 
 app = FastAPI(title="SearXNG + Ollama API")
 
-# Permitir llamadas desde tu sitio Jekyll (ajusta el origen si es necesario)
+# Permitir llamadas desde tu sitio Jekyll
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],          # En producción pon tu dominio
+    allow_origins=["*"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -52,26 +52,43 @@ def search_searxng(query: str, num_results: int = 20) -> list[dict]:
         return []
 
 def summarize_with_ollama(query: str, search_results: str) -> str:
-    prompt = f"""Eres un asistente de investigación preciso y conciso.
+    prompt = f"""Eres un periodista y analista de noticias extremadamente preciso, objetivo y orientado a hechos.
 
-El usuario preguntó: "{query}"
+Consulta del usuario: "{query}"
 
-Aquí están los resultados de búsqueda:
+Aquí están los 5 resultados más relevantes de la búsqueda:
 
 {search_results}
 
-Por favor, genera un **resumen claro y útil** basado en estos resultados.
-- Incluye los puntos más importantes
-- Menciona las fuentes más relevantes
-- Si hay información contradictoria, indícalo
-- Responde en español
-- Usa formato markdown limpio
+INSTRUCCIONES ESTRICTAS:
+
+1. Genera primero un resumen factual de aproximadamente 200 palabras basado **solo** en la información de estos resultados.
+2. El resumen debe intentar interpretar la noticia o tema principal que contenga **todas las palabras clave** de la consulta.
+3. Sé conciso, claro y orientado a hechos (fact-oriented).
+4. Evita al máximo las especulaciones, opiniones o conclusiones no respaldadas por los textos.
+5. Después de ese resumen de ~200 palabras, mejora y amplía el mismo texto hasta llegar a aproximadamente **300 palabras**.
+6. El resumen final de 300 palabras debe estar:
+   - Bien estructurado con párrafos claros
+   - Un poco más detallado
+   - Optimizado para SEO (usa las palabras clave de forma natural)
+7. Al final del resumen, incluye una sección llamada **Fuentes** con los 5 enlaces enumerados de esta forma:
+
+**Fuentes:**
+1. [Título del artículo](url)
+2. [Título del artículo](url)
+3. [Título del artículo](url)
+4. [Título del artículo](url)
+5. [Título del artículo](url)
+
+Responde únicamente en español y en formato Markdown limpio.
+No añadas ninguna introducción ni explicación fuera del resumen y las fuentes.
 """
+
     try:
         response = chat(
             model=MODEL,
             messages=[{"role": "user", "content": prompt}],
-            options={"temperature": 0.3}
+            options={"temperature": 0.25}
         )
         return response.message.content
     except Exception as e:
@@ -96,20 +113,22 @@ async def search(request: SearchRequest):
     if not results:
         return SearchResponse(results=[], summary="No se encontraron resultados.")
 
-    # Preparar resultados limpios
+    # Tomamos solo los 5 primeros resultados para el resumen
+    top_5 = results[:5]
+
     clean_results = []
     formatted = []
-    for i, r in enumerate(results, 1):
+
+    for i, r in enumerate(top_5, 1):
         title = r.get("title", "Sin título")
         url = clean_url(r.get("url", ""))
         content = r.get("content", "Sin descripción")
-        
+
         clean_results.append(ResultItem(title=title, url=url, content=content))
         formatted.append(f"{i}. **{title}**\n   URL: {url}\n   Resumen: {content}\n")
 
     search_text = "\n".join(formatted)
 
-    # Intentar generar resumen con Ollama (con protección)
     try:
         summary = summarize_with_ollama(request.query, search_text)
     except Exception as e:
