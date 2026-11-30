@@ -1,6 +1,6 @@
----
+--
 layout: page
-title: Buscador Inteligente
+title: CAP AI - v1.0
 permalink: /buscador/
 ---
 
