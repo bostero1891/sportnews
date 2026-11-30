@@ -1,0 +1,73 @@
+---
+---
+
+@use 'abstracts/variables' with (
+  $theme: '{{ site.theme_mode }}'
+);
+
+/* prettier-ignore */
+@use 'main
+{%- if jekyll.environment == 'production' -%}
+  .bundle
+{%- endif -%}
+';
+
+/* append your custom style below */
+/* === News-style post header === */
+
+.news-header {
+  margin-bottom: 1.5rem;
+}
+
+.post-kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+
+  a {
+    color: var(--bs-primary, #0d6efd);
+    text-decoration: none;
+
+    &:hover { text-decoration: underline; }
+  }
+
+  .kicker-sep {
+    color: var(--text-muted-color);
+    font-weight: 400;
+  }
+
+  .lead-badge {
+    background: #d32f2f;
+    color: #fff;
+    font-size: 0.7rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 3px;
+    letter-spacing: 0.05em;
+  }
+}
+
+.news-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--text-muted-color);
+  margin-top: 0.75rem;
+
+  .byline strong {
+    color: var(--text-color);
+    font-weight: 600;
+  }
+
+  .meta-sep { opacity: 0.4; }
+
+  .post-date,
+  .post-updated,
+  .read-time { white-space: nowrap; }
+}
