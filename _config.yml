@@ -16,7 +16,7 @@ timezone: Europe/Stockholm
 
 title: CAP IA - v1.0 # the main title
 
-tagline: Dios
+tagline: x86_64
 
 description: >- # used by seo meta and the atom feed
   FIFA, CONMEBOL Libertadores, Liga AUF Uruguaya, Futbol Internacional.
@@ -227,6 +227,7 @@ exclude:
   - purgecss.js
   - "*.config.js"
   - "package*.json"
+  - ai-search-backend/
 
 jekyll-archives:
   enabled: [categories, tags]
