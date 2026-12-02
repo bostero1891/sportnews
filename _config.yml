@@ -102,6 +102,7 @@ theme_mode: # [light | dark]
 #
 # e.g. 'https://cdn.com'
 cdn:
+  
 
 # the avatar on sidebar, support local or CORS resources
 avatar: /assets/images/sportnews.png

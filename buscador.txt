@@ -8,7 +8,7 @@ permalink: /buscador/
   <!-- Header -->
   <div class="ai-hero">
     <div class="ai-badge">SearXNG + Ollama</div>
-    <h1>Buscador Inteligente</h1>
+    <h1>CAP IA v1.0</h1>
     <p class="ai-subtitle">Haz una pregunta y obtén resultados + resumen generado por IA local</p>
   </div>
 
@@ -16,9 +16,9 @@ permalink: /buscador/
   <div class="ai-search-wrapper">
     <div class="ai-search-box">
       <svg class="search-icon" viewBox="0 0 24 24" width="22" height="22">
-        <path fill="currentColor" d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+       <path fill="currentColor" d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
       </svg>
-      <input type="text" id="query" placeholder="Consulta CAP IA...)" autocomplete="off">
+      <input type="text" id="query" placeholder="Consulta CAP IA" autocomplete="off">
       <button id="btn-search">
         <span id="btn-text">Buscar</span>
         <span id="btn-spinner" class="spinner" style="display:none;"></span>
@@ -34,16 +34,7 @@ permalink: /buscador/
     <p>Buscando en SearXNG y generando resumen con Ollama...</p>
   </div>
 
-  <!-- Results -->
-  <div id="results-section" style="display:none;">
-    <div class="section-header">
-      <h2>Resultados</h2>
-      <span id="results-count" class="count-badge"></span>
-    </div>
-    <div id="results-list" class="results-grid"></div>
-  </div>
-
-  <!-- Summary -->
+  <!-- Summary (IA primero) -->
   <div id="summary-section" style="display:none;">
     <div class="section-header">
       <h2>Resumen de IA</h2>
@@ -51,7 +42,6 @@ permalink: /buscador/
     </div>
     <div id="summary-box" class="summary-card"></div>
   </div>
-</div>
 
 <style>
 /* ====== Variables compatibles con Chirpy ====== */
@@ -266,9 +256,10 @@ permalink: /buscador/
   border-radius: 16px;
   padding: 1.6rem 1.8rem;
   line-height: 1.7;
-  font-size: 1.02rem;
-  white-space: pre-wrap;
+  font-size: 1.05rem;
+  white-space: normal;        /* ← cambiado de pre-wrap a normal */
   box-shadow: var(--ai-shadow);
+  font-family: inherit;       /* ← importante: evita fuente monoespaciada */
 }
 
 /* Responsive */
@@ -283,6 +274,68 @@ permalink: /buscador/
     justify-content: center;
   }
   .ai-hero h1 { font-size: 1.7rem; }
+}
+
+/* Results Grid */
+.results-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.result-card {
+  background: var(--card-bg);
+  border: 1px solid var(--main-border-color);
+  border-radius: 14px;
+  padding: 1.2rem 1.4rem;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  position: relative;
+}
+
+.result-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+
+.result-number {
+  position: absolute;
+  top: 1.15rem;
+  right: 1.25rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted-color);
+  opacity: 0.5;
+}
+
+.result-title {
+  font-weight: 600;
+  font-size: 1.08rem;
+  margin-bottom: 0.35rem;
+  padding-right: 2.2rem;
+  line-height: 1.4;
+}
+
+.result-title a {
+  color: var(--heading-color);
+  text-decoration: none;
+}
+
+.result-title a:hover {
+  color: var(--ai-primary);
+}
+
+.result-url {
+  font-size: 0.8rem;
+  color: #22c55e;
+  margin-bottom: 0.55rem;
+  word-break: break-all;
+  opacity: 0.9;
+}
+
+.result-content {
+  font-size: 0.93rem;
+  color: var(--text-muted-color);
+  line-height: 1.55;
 }
 </style>
 <script src="{{ '/assets/js/buscador.js' | relative_url }}"></script>

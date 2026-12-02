@@ -12,6 +12,24 @@ document.addEventListener("DOMContentLoaded", function () {
   const resultsCount = document.getElementById("results-count");
   const summaryBox = document.getElementById("summary-box");
 
+  // ========== DEBUG ==========
+  const missing = [];
+  if (!queryInput) missing.push("query");
+  if (!btn) missing.push("btn-search");
+  if (!btnText) missing.push("btn-text");
+  if (!spinner) missing.push("btn-spinner");
+  if (!loading) missing.push("loading");
+  if (!resultsSection) missing.push("results-section");
+  if (!summarySection) missing.push("summary-section");
+  if (!resultsList) missing.push("results-list");
+  if (!resultsCount) missing.push("results-count");
+  if (!summaryBox) missing.push("summary-box");
+
+  if (missing.length > 0) {
+    alert("Faltan estos elementos en el HTML:\n\n• " + missing.join("\n• "));
+    return;
+  }
+  // ==========================
   if (!btn) {
     console.error("No se encontró el botón #btn-search");
     return;
@@ -19,28 +37,38 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // ========== Markdown renderer ==========
   function renderMarkdown(text) {
-    if (!text) return "<em>Sin descripción disponible.</em>";
+  if (!text) return "<em>Sin descripción disponible.</em>";
 
-    let clean = text.trim();
-    if (clean.length > 600) {
-      clean = clean.substring(0, 600).trim() + "…";
-    }
+  let clean = text.trim();
 
-    // If marked.js is loaded → real Markdown
-    if (typeof marked !== "undefined") {
-      return marked.parse(clean, {
-        breaks: true,
-        gfm: true
-      });
-    }
+  // 1. Quitar posibles bloques de código que Ollama añade al principio y al final
+  clean = clean.replace(/^```(?:markdown|md|text)?\s*/i, "");
+  clean = clean.replace(/\s*```$/i, "");
+  clean = clean.trim();
 
-    // Fallback (simple formatting)
-    return clean
-      .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
-      .replace(/\*(.*?)\*/g, "<em>$1</em>")
-      .replace(/`(.*?)`/g, "<code>$1</code>")
-      .replace(/\n/g, "<br>");
+  // 2. Si marked.js está disponible → usarlo
+  if (typeof marked !== "undefined") {
+    return marked.parse(clean, {
+      breaks: true,
+      gfm: true
+    });
   }
+
+  // 3. Fallback mejorado
+  return clean
+    .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+    .replace(/\*(.*?)\*/g, "<em>$1</em>")
+    .replace(/`(.*?)`/g, "<code>$1</code>")
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
+    .replace(/^### (.*$)/gm, "<h3>$1</h3>")
+    .replace(/^## (.*$)/gm, "<h2>$1</h2>")
+    .replace(/^# (.*$)/gm, "<h1>$1</h1>")
+    .replace(/^\s*[-*+] (.*)$/gm, "<li>$1</li>")
+    .replace(/\n\n/g, "</p><p>")
+    .replace(/\n/g, "<br>")
+    .replace(/^(.*)$/s, "<p>$1</p>");
+}
+
 
   async function realizarBusqueda() {
     const query = queryInput.value.trim();

@@ -16,9 +16,9 @@ permalink: /buscador/
   <div class="ai-search-wrapper">
     <div class="ai-search-box">
       <svg class="search-icon" viewBox="0 0 24 24" width="22" height="22">
-        <path fill="currentColor" d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+       <path fill="currentColor" d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
       </svg>
-      <input type="text" id="query" placeholder="Consulta CAP IA...)" autocomplete="off">
+      <input type="text" id="query" placeholder="Consulta CAP IA" autocomplete="off">
       <button id="btn-search">
         <span id="btn-text">Buscar</span>
         <span id="btn-spinner" class="spinner" style="display:none;"></span>
@@ -42,6 +42,17 @@ permalink: /buscador/
     </div>
     <div id="summary-box" class="summary-card"></div>
   </div>
+
+  <!-- Results -->
+<div id="results-section" style="display:none;">
+  <div class="section-header">
+    <h2>Resultados</h2>
+    <span id="results-count" class="count-badge">0 resultados</span>
+  </div>
+  <div id="results-list" class="results-grid">
+    <!-- The cards will be injected here by JS -->
+  </div>
+</div>
 
 <style>
 /* ====== Variables compatibles con Chirpy ====== */
@@ -256,9 +267,10 @@ permalink: /buscador/
   border-radius: 16px;
   padding: 1.6rem 1.8rem;
   line-height: 1.7;
-  font-size: 1.02rem;
-  white-space: pre-wrap;
+  font-size: 1.05rem;
+  white-space: normal;        /* ← cambiado de pre-wrap a normal */
   box-shadow: var(--ai-shadow);
+  font-family: inherit;       /* ← importante: evita fuente monoespaciada */
 }
 
 /* Responsive */
